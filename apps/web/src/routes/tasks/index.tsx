@@ -27,7 +27,7 @@ const FILTER_OPTIONS: ReadonlyArray<{
 }> = [
   { value: "all", label: "All" },
   { value: "todo", label: "To Do" },
-  { value: "in_progress", label: "In Progress" },
+  { value: "progressing", label: "Progressing" },
   { value: "done", label: "Done" },
 ];
 

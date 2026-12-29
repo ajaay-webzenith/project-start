@@ -14,25 +14,25 @@ interface TaskListProps {
 }
 
 const NEXT_STATUS: Record<TaskStatus, TaskStatus> = {
-  todo: "in_progress",
-  in_progress: "done",
+  todo: "progressing",
+  progressing: "done",
   done: "todo",
 };
 
 const STATUS_LABEL: Record<TaskStatus, string> = {
   todo: "To Do",
-  in_progress: "In Progress",
+  progressing: "Progressing",
   done: "Done",
 };
 
 function getBadgeVariant(
   status: TaskStatus
-): "outline" | "warning" | "success" {
+): "outline" | "secondary" | "default" {
   if (status === "done") {
-    return "success";
+    return "default";
   }
-  if (status === "in_progress") {
-    return "warning";
+  if (status === "progressing") {
+    return "secondary";
   }
   return "outline";
 }

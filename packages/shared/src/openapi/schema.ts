@@ -63,7 +63,7 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /** @enum {string} */
-        TaskStatus: "todo" | "in_progress" | "done";
+        TaskStatus: "todo" | "progressing" | "done";
         TaskRecord: {
             /** Format: uuid */
             id: string;

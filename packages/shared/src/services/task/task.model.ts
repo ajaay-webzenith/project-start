@@ -1,6 +1,7 @@
+import { taskStatusEnum } from "@repo/drizzle/schema/task.schema";
 import { z } from "zod";
 
-export const taskStatusSchema = z.enum(["todo", "in_progress", "done"]);
+export const taskStatusSchema = z.enum(taskStatusEnum);
 
 export const taskRecordSchema = z.object({
   id: z.uuid(),

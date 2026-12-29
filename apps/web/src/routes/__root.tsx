@@ -1,3 +1,4 @@
+import { TooltipProvider } from "@repo/ui/tooltip";
 import {
   createRootRouteWithContext,
   HeadContent,
@@ -67,7 +68,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <TooltipProvider>{children}</TooltipProvider>
         <Scripts />
       </body>
     </html>

@@ -1,12 +1,13 @@
-export { Badge, type BadgeProps, badgeVariants } from "./badge";
-export { Button, type ButtonProps, buttonVariants } from "./button";
+export { Badge, badgeVariants } from "./components/badge";
+export { Button, buttonVariants } from "./components/button";
 export {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "./card";
-export { Input, type InputProps } from "./input";
+} from "./components/card";
+export { Input } from "./components/input";
 export { cn } from "./lib/utils";

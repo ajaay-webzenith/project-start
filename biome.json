@@ -5,6 +5,8 @@
     "includes": [
       "!**/routeTree.gen.ts",
       "!packages/shared/src/openapi/schema.ts",
+      "!packages/ui/src/components",
+      "!packages/ui/src/hooks",
       "!**/.output",
       "!**/.tanstack",
       "!**/.turbo",
