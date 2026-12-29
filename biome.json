@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite/biome/core", "ultracite/biome/react"],
+  "files": {
+    "includes": [
+      "!**/routeTree.gen.ts",
+      "!packages/shared/src/openapi/schema.ts",
+      "!**/.output",
+      "!**/.tanstack",
+      "!**/.turbo",
+      "!**/dist",
+      "!**/node_modules"
+    ]
+  }
+}
