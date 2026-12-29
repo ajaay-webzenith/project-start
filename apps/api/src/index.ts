@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { env } from "./env";
-import { taskRouter } from "./routes/task.router";
+import { todoRouter } from "./routes/todo.router";
 
 const app = new Hono();
 
@@ -21,7 +21,7 @@ app.get("/health", (c) =>
   })
 );
 
-app.route("/tasks", taskRouter);
+app.route("/todos", todoRouter);
 
 app.notFound((c) => c.json({ error: "Route not found" }, 404));
 

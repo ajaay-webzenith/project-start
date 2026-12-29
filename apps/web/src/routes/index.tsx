@@ -1,5 +1,4 @@
 import { Badge } from "@repo/ui/badge";
-import { buttonVariants } from "@repo/ui/button";
 import {
   Card,
   CardContent,
@@ -7,7 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@repo/ui/card";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -16,26 +15,26 @@ export const Route = createFileRoute("/")({
 const architectureLayers = [
   {
     layer: "Database Schema",
-    location: "packages/drizzle/src/schema/task.schema.ts",
-    description: "PostgreSQL tables and enums defined first with Drizzle ORM.",
+    location: "packages/drizzle/src/schema/todo.schema.ts",
+    description: "PostgreSQL todos table with text enum status and snake_case.",
   },
   {
     layer: "Domain Model & Service",
-    location: "packages/shared/src/services/task/",
+    location: "packages/shared/src/services/todo/",
     description:
-      "Zod DTO schemas and class-based OOP TaskService singleton owning all business logic.",
+      "Zod schemas and OOP TodoService singleton owning all CRUD logic.",
   },
   {
     layer: "Hono API + OpenAPI",
-    location: "apps/api/src/routes/task.router.ts",
+    location: "apps/api/src/routes/todo.router.ts",
     description:
       "Thin transport layer with @hono/zod-validator and generated OpenAPI contract types.",
   },
   {
     layer: "TanStack Start + Query",
-    location: "apps/web/src/routes/tasks/",
+    location: "apps/web/src/routes/",
     description:
-      "Typed $api hooks via openapi-react-query, Zustand UI state, and shared @repo/ui primitives.",
+      "Typed $api hooks via openapi-react-query, React DOM, and shadcn @repo/ui primitives.",
   },
 ];
 
@@ -45,18 +44,13 @@ function HomePage() {
       <section className="space-y-4">
         <Badge variant="secondary">Webzenith Monorepo + TanStack Start</Badge>
         <h1 className="text-3xl font-bold tracking-tight">
-          TypeScript Full-Stack Starter
+          Todo App — Full-Stack TypeScript
         </h1>
         <p className="text-muted-foreground max-w-2xl">
-          Built on the official TanStack Start architecture and the Webzenith
-          Engineering Handbook: Database Schema, OOP Domain Services, Hono API,
-          OpenAPI client generation, and TanStack Query SSR integration.
+          Built step-by-step on TanStack Start and the Webzenith architecture:
+          Drizzle Schema, OOP TodoService, Hono API, OpenAPI client generation,
+          and TanStack Query.
         </p>
-        <div className="flex items-center gap-3">
-          <Link className={buttonVariants()} to="/tasks">
-            Open Tasks Example
-          </Link>
-        </div>
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">

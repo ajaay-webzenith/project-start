@@ -43,13 +43,6 @@ function RootComponent() {
               >
                 Home
               </Link>
-              <Link
-                activeProps={{ className: "text-foreground font-medium" }}
-                className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-                to="/tasks"
-              >
-                Tasks
-              </Link>
             </nav>
           </div>
         </header>

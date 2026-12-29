@@ -21,41 +21,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/tasks": {
+    "/todos": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** List all tasks */
-        get: operations["listTasks"];
+        /** List all todos */
+        get: operations["listTodos"];
         put?: never;
-        /** Create a task */
-        post: operations["createTask"];
+        /** Create a todo */
+        post: operations["createTodo"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/tasks/{id}": {
+    "/todos/{id}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Get a task by ID */
-        get: operations["getTaskById"];
+        /** Get a todo by ID */
+        get: operations["getTodoById"];
         put?: never;
         post?: never;
-        /** Delete a task */
-        delete: operations["deleteTask"];
+        /** Delete a todo */
+        delete: operations["deleteTodo"];
         options?: never;
         head?: never;
-        /** Partially update a task */
-        patch: operations["updateTask"];
+        /** Partially update a todo */
+        patch: operations["updateTodo"];
         trace?: never;
     };
 }
@@ -63,27 +63,24 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /** @enum {string} */
-        TaskStatus: "todo" | "progressing" | "done";
-        TaskRecord: {
+        TodoStatus: "todo" | "progressing" | "done";
+        TodoRecord: {
             /** Format: uuid */
             id: string;
             title: string;
-            description: string | null;
-            status: components["schemas"]["TaskStatus"];
+            status: components["schemas"]["TodoStatus"];
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
         };
-        CreateTaskInput: {
+        CreateTodoInput: {
             title: string;
-            description?: string | null;
-            status?: components["schemas"]["TaskStatus"];
+            status?: components["schemas"]["TodoStatus"];
         };
-        UpdateTaskInput: {
+        UpdateTodoInput: {
             title?: string;
-            description?: string | null;
-            status?: components["schemas"]["TaskStatus"];
+            status?: components["schemas"]["TodoStatus"];
         };
         DeleteResponse: {
             success: boolean;
@@ -125,7 +122,7 @@ export interface operations {
             };
         };
     };
-    listTasks: {
+    listTodos: {
         parameters: {
             query?: never;
             header?: never;
@@ -134,13 +131,13 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description List of task records */
+            /** @description List of todo records */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TaskRecord"][];
+                    "application/json": components["schemas"]["TodoRecord"][];
                 };
             };
             /** @description Internal server error */
@@ -154,7 +151,7 @@ export interface operations {
             };
         };
     };
-    createTask: {
+    createTodo: {
         parameters: {
             query?: never;
             header?: never;
@@ -163,17 +160,17 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CreateTaskInput"];
+                "application/json": components["schemas"]["CreateTodoInput"];
             };
         };
         responses: {
-            /** @description Task created */
+            /** @description Todo created */
             201: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TaskRecord"];
+                    "application/json": components["schemas"]["TodoRecord"];
                 };
             };
             /** @description Validation error */
@@ -187,7 +184,7 @@ export interface operations {
             };
         };
     };
-    getTaskById: {
+    getTodoById: {
         parameters: {
             query?: never;
             header?: never;
@@ -198,16 +195,16 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Task record */
+            /** @description Todo record */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TaskRecord"];
+                    "application/json": components["schemas"]["TodoRecord"];
                 };
             };
-            /** @description Task not found */
+            /** @description Todo not found */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -218,7 +215,7 @@ export interface operations {
             };
         };
     };
-    deleteTask: {
+    deleteTodo: {
         parameters: {
             query?: never;
             header?: never;
@@ -229,7 +226,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Task deleted */
+            /** @description Todo deleted */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -238,7 +235,7 @@ export interface operations {
                     "application/json": components["schemas"]["DeleteResponse"];
                 };
             };
-            /** @description Task not found */
+            /** @description Todo not found */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -249,7 +246,7 @@ export interface operations {
             };
         };
     };
-    updateTask: {
+    updateTodo: {
         parameters: {
             query?: never;
             header?: never;
@@ -260,20 +257,20 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UpdateTaskInput"];
+                "application/json": components["schemas"]["UpdateTodoInput"];
             };
         };
         responses: {
-            /** @description Updated task record */
+            /** @description Updated todo record */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TaskRecord"];
+                    "application/json": components["schemas"]["TodoRecord"];
                 };
             };
-            /** @description Task not found */
+            /** @description Todo not found */
             404: {
                 headers: {
                     [name: string]: unknown;

@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Webzenith TanStack Start API
   version: 0.1.0
-  description: Hono API contract powering the Webzenith TanStack Start monorepo.
+  description: Hono API contract powering the Webzenith TanStack Start Todo app.
 paths:
   /health:
     get:
@@ -15,19 +15,19 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthResponse"
-  /tasks:
+  /todos:
     get:
-      operationId: listTasks
-      summary: List all tasks
+      operationId: listTodos
+      summary: List all todos
       responses:
         "200":
-          description: List of task records
+          description: List of todo records
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/TaskRecord"
+                  $ref: "#/components/schemas/TodoRecord"
         "500":
           description: Internal server error
           content:
@@ -35,31 +35,31 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
     post:
-      operationId: createTask
-      summary: Create a task
+      operationId: createTodo
+      summary: Create a todo
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateTaskInput"
+              $ref: "#/components/schemas/CreateTodoInput"
       responses:
         "201":
-          description: Task created
+          description: Todo created
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TaskRecord"
+                $ref: "#/components/schemas/TodoRecord"
         "400":
           description: Validation error
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-  /tasks/{id}:
+  /todos/{id}:
     get:
-      operationId: getTaskById
-      summary: Get a task by ID
+      operationId: getTodoById
+      summary: Get a todo by ID
       parameters:
         - name: id
           in: path
@@ -69,20 +69,20 @@ paths:
             format: uuid
       responses:
         "200":
-          description: Task record
+          description: Todo record
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TaskRecord"
+                $ref: "#/components/schemas/TodoRecord"
         "404":
-          description: Task not found
+          description: Todo not found
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
     patch:
-      operationId: updateTask
-      summary: Partially update a task
+      operationId: updateTodo
+      summary: Partially update a todo
       parameters:
         - name: id
           in: path
@@ -95,23 +95,23 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateTaskInput"
+              $ref: "#/components/schemas/UpdateTodoInput"
       responses:
         "200":
-          description: Updated task record
+          description: Updated todo record
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TaskRecord"
+                $ref: "#/components/schemas/TodoRecord"
         "404":
-          description: Task not found
+          description: Todo not found
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
     delete:
-      operationId: deleteTask
-      summary: Delete a task
+      operationId: deleteTodo
+      summary: Delete a todo
       parameters:
         - name: id
           in: path
@@ -121,31 +121,30 @@ paths:
             format: uuid
       responses:
         "200":
-          description: Task deleted
+          description: Todo deleted
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/DeleteResponse"
         "404":
-          description: Task not found
+          description: Todo not found
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
-    TaskStatus:
+    TodoStatus:
       type: string
       enum:
         - todo
         - progressing
         - done
-    TaskRecord:
+    TodoRecord:
       type: object
       required:
         - id
         - title
-        - description
         - status
         - createdAt
         - updatedAt
@@ -155,42 +154,30 @@ components:
           format: uuid
         title:
           type: string
-        description:
-          type:
-            - string
-            - "null"
         status:
-          $ref: "#/components/schemas/TaskStatus"
+          $ref: "#/components/schemas/TodoStatus"
         createdAt:
           type: string
           format: date-time
         updatedAt:
           type: string
           format: date-time
-    CreateTaskInput:
+    CreateTodoInput:
       type: object
       required:
         - title
       properties:
         title:
           type: string
-        description:
-          type:
-            - string
-            - "null"
         status:
-          $ref: "#/components/schemas/TaskStatus"
-    UpdateTaskInput:
+          $ref: "#/components/schemas/TodoStatus"
+    UpdateTodoInput:
       type: object
       properties:
         title:
           type: string
-        description:
-          type:
-            - string
-            - "null"
         status:
-          $ref: "#/components/schemas/TaskStatus"
+          $ref: "#/components/schemas/TodoStatus"
     DeleteResponse:
       type: object
       required:
